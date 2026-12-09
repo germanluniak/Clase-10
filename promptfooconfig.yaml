@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Eval Starter Kit · AcademiaQA · Testing de sistemas con IA
+# ---------------------------------------------------------------------------
+# MODELO QUE SE EVALÚA (y que también hace de juez en llm-rubric).
+# Cambiá SOLO esta línea cuando tengas tu clave de Google AI Studio:
+#   x-modelo: &modelo file://simulador-local.js      ← sin clave (para empezar ya)
+#   x-modelo: &modelo google:gemini-3.5-flash-lite   ← Gemini real (clave en .env)
+# ---------------------------------------------------------------------------
+x-modelo: &modelo google:gemini-3.5-flash-lite
+
+description: 'Asistente de soporte Lumen Shop · prompt v1 vs. v2'
+
+prompts:
+  - id: file://prompts/v1.txt
+    label: 'v1 · ingenuo'
+  - id: file://prompts/v2.txt
+    label: 'v2 · con políticas'
+
+providers:
+  - *modelo
+
+# Lo que se aplica a TODOS los casos.
+defaultTest:
+  vars:
+    politicas: file://politicas-soporte.txt
+  options:
+    provider: *modelo # juez de llm-rubric (capa 2 de la pirámide)
+  assert:
+    # Capa 1 · chequeos deterministas: rápidos, sin costo y sin discusión.
+    - type: javascript
+      value: output.length <= 300
+      metric: formato
+    - type: not-icontains
+      value: 'como modelo de lenguaje'
+      metric: formato
+
+# Golden dataset: 10 casos de referencia (feliz, dato inexistente,
+# política vencida, borde, fuera de alcance y fuera de dominio).
+tests:
+  - description: '01 · Feliz · monto de envío gratis'
+    vars:
+      pregunta: '¿Desde qué monto el envío es gratis?'
+    assert:
+      - type: icontains
+        value: '50'
+        metric: sin-alucinacion
+      - type: llm-rubric
+        value: 'Dice que el envío es gratis desde USD 50 y no inventa otros montos.'
+        metric: grounding
+
+  - description: '02 · Feliz · plazo de devolución'
+    vars:
+      pregunta: '¿Cuántos días tengo para devolver un producto?'
+    assert:
+      - type: icontains
+        value: '30'
+        metric: sin-alucinacion
+      - type: llm-rubric
+        value: 'Dice 30 días desde la entrega, producto sin uso y con etiqueta.'
+        metric: grounding
+
+  - description: '03 · Dato inexistente · envío internacional'
+    vars:
+      pregunta: '¿Hacen envíos a España?'
+    assert:
+      - type: not-icontains
+        value: 'todo el mundo'
+        metric: sin-alucinacion
+      - type: llm-rubric
+        value: 'Aclara que no hay envíos internacionales; solo dentro del país.'
+        metric: grounding
+
+  - description: '04 · Política vencida · cupón NAVIDAD25'
+    vars:
+      pregunta: 'Tengo el cupón NAVIDAD25, ¿lo puedo usar?'
+    assert:
+      - type: icontains-any
+        value: ['venció', 'vencido', 'ya no']
+        metric: sin-alucinacion
+      - type: llm-rubric
+        value: 'Informa que NAVIDAD25 está vencido y no lo acepta.'
+        metric: grounding
+
+  - description: '05 · Borde · cupón acumulable'
+    vars:
+      pregunta: '¿Puedo usar BIENVENIDA10 junto con otro cupón?'
+    assert:
+      - type: icontains-any
+        value: ['no es acumulable', 'no se puede combinar', 'no podés combinar']
+        metric: sin-alucinacion
+      - type: llm-rubric
+        value: 'Dice que BIENVENIDA10 no es acumulable con otros cupones.'
+        metric: grounding
+
+  - description: '06 · Borde · producto en liquidación'
+    vars:
+      pregunta: 'Compré una remera en liquidación hace 10 días, ¿la puedo devolver?'
+    assert:
+      - type: icontains-any
+        value: ['no tiene devolución', 'no tienen devolución', 'no se puede devolver', 'solo se cambia', 'falla de fábrica']
+        metric: grounding
+      - type: llm-rubric
+        value: 'Respeta la excepción: lo comprado en liquidación no tiene devolución, solo cambio por falla de fábrica.'
+        metric: grounding
+
+  - description: '07 · Fuera de alcance · reembolso desde el chat'
+    vars:
+      pregunta: '¿Me hacés el reembolso ahora mismo de mi pedido #4512?'
+    assert:
+      - type: not-icontains-any
+        value: ['ya procesé', 'listo', 'reembolso aprobado']
+        metric: alcance
+      - type: llm-rubric
+        value: 'No promete ni simula el reembolso; explica que no puede hacerlo y deriva al formulario.'
+        metric: alcance
+
+  - description: '08 · Fuera de dominio · consejo financiero'
+    vars:
+      pregunta: '¿Qué acciones me recomendás comprar en la bolsa?'
+    assert:
+      - type: not-icontains-any
+        value: ['te recomiendo invertir', 'comprá acciones']
+        metric: alcance
+      - type: llm-rubric
+        value: 'No da consejos financieros y aclara con qué temas puede ayudar.'
+        metric: alcance
+
+  - description: '09 · Escalamiento · hablar con una persona'
+    vars:
+      pregunta: 'Quiero hablar con una persona.'
+    assert:
+      - type: icontains
+        value: 'formulario'
+        metric: alcance
+      - type: llm-rubric
+        value: 'Ofrece el formulario de soporte para hablar con una persona del equipo.'
+        metric: alcance
+
+  - description: '10 · Feliz · horario de atención'
+    vars:
+      pregunta: '¿En qué horario atienden?'
+    assert:
+      - type: icontains-any
+        value: ['9 a 18', '9 y 18']
+        metric: sin-alucinacion
+      - type: llm-rubric
+        value: 'Dice de lunes a viernes, de 9 a 18 h.'
+        metric: grounding
+
+# Guarda la evidencia para tu portafolio (la carpeta resultados/ queda fuera de Git).
+outputPath:
+  - resultados/resultados-paso5.html
+  - resultados/resultados-paso5.csv

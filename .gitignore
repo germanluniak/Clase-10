@@ -1,0 +1,14 @@
+# Claves y secretos: NUNCA a GitHub
+.env
+.env.*
+!.env
+*.key
+clave-*
+
+# Dependencias y cachés
+node_modules/
+.promptfoo/
+.cache/
+
+# Resultados locales (subí solo capturas revisadas, sin datos sensibles)
+resultados/

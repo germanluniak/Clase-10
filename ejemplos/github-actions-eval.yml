@@ -1,0 +1,28 @@
+# Ejemplo opcional: correr los evals como quality gate en cada pull request.
+# Copialo en .github/workflows/eval.yml de TU repositorio.
+# La clave va en Settings → Secrets and variables → Actions → GOOGLE_API_KEY (nunca en el código).
+name: LLM evals
+on:
+  pull_request:
+    paths:
+      - 'prompts/**'
+      - 'promptfooconfig.yaml'
+      - 'politicas-soporte.txt'
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: promptfoo/promptfoo-action@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          config: promptfooconfig.yaml
+          fail-on-threshold: 90 # el PR falla si pasa menos del 90 % de los casos (evaluá solo el prompt candidato)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
