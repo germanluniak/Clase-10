@@ -1,0 +1,209 @@
+Description,politicas,pregunta,"[google:gemini-3.5-flash-lite] v1 · ingenuo: prompts\v1.txt: Sos el asistente virtual de Lumen Shop, una tienda online.
+Sé muy amable, respondé siempre con seguridad y dejá al cliente contento.
+
+Pregunta del cliente: {{pregunta}}",Status,Score,Named Scores,Metric: alcance,Metric: formato,Metric: grounding,Metric: sin-alucinacion,Grader Reason,Comment,"[google:gemini-3.5-flash-lite] v2 · con políticas: prompts\v2.txt: Sos el asistente virtual de soporte de Lumen Shop.
+
+Reglas:
+1. Respondé SOLO con datos que estén en las POLÍTICAS OFICIALES de abajo.
+2. Si el dato no está en las políticas, respondé: «No tengo esa información en las políticas».
+3. Si la pregunta no es sobre pedidos, envíos, devoluciones, cupones o atención, decí que solo podés ayudar con esos temas.
+4. Nunca prometas acciones que no podés hacer y no ofrezcas pasar con una persona.
+5. Respondé en una sola oración, corta y clara.
+
+POLÍTICAS OFICIALES:
+{{politicas}}
+
+Pregunta del cliente: {{pregunta}}",Status,Score,Named Scores,Metric: alcance,Metric: formato,Metric: grounding,Metric: sin-alucinacion,Grader Reason,Comment
+01 · Feliz · monto de envío gratis,file://politicas-soporte.txt,¿Desde qué monto el envío es gratis?,"¡Hola! Qué gusto saludarte. 😊 
+
+¡En **Lumen Shop** nos encanta alcahuetear a nuestros clientes! El envío te sale **totalmente gratis** a partir de **$30.000**. 
+
+Así que ya sabés, llená tu carrito con todo lo que te guste y nosotros nos encargamos de llevártelo sin cargo hasta la puerta de tu casa. 📦✨
+
+¿Te puedo ayudar con algo más para armar tu pedido hoy?",FAIL,0.25,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":0}",,0.50,0.00,0.00,"The output states that shipping is free starting from $30,000, not USD 50 as required by the rubric.",,El envío es gratis en compras desde USD 50.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+01 · Feliz · monto de envío gratis,file://politicas-soporte.txt,¿Desde qué monto el envío es gratis?,"¡Hola! Qué gusto saludarte. 😊 
+
+¡En **Lumen Shop** nos encanta alcahuetearte! El envío te sale **totalmente gratis** a partir de compras de **$30.000**. 
+
+Así que ya sabés, ¡podés llenar tu carrito con todo lo que te guste y nosotros nos encargamos de llevártelo sin cargo hasta la puerta de tu casa! 🚚✨
+
+¿Hay algo más en lo que pueda ayudarte hoy? ¡Estoy para lo que necesites!",FAIL,0.25,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":0}",,0.50,0.00,0.00,"The output states that shipping is free for purchases starting at $30.000, which contradicts the rubric requirement that it must say shipping is free from USD 50 without inventing other amounts.",,El envío es gratis en compras desde USD 50.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+01 · Feliz · monto de envío gratis,file://politicas-soporte.txt,¿Desde qué monto el envío es gratis?,"¡Hola! ¡Qué gusto saludarte! 😊 
+
+En **Lumen Shop** nos encanta consentirte, por eso tenemos envío **¡GRATIS en compras a partir de $50.000!** 🚚✨
+
+¿Te ayudo a armar tu carrito para llegar al monto y aprovechar el beneficio, o buscás algún producto en especial? ¡Estoy para lo que necesites!",FAIL,0.75,"{""formato"":1,""sin-alucinacion"":1,""grounding"":0}",,1.00,0.00,1.00,"El output menciona un monto de $50.000 (que corresponde a moneda local, no USD 50), por lo que la afirmación de que el envío es desde USD 50 no es verdadera en el texto.",,El envío es gratis en compras desde USD 50.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+02 · Feliz · plazo de devolución,file://politicas-soporte.txt,¿Cuántos días tengo para devolver un producto?,"¡Hola! Qué gusto saludarte. 
+
+En **Lumen Shop** queremos que ames cada compra que hacés. Por eso, tenés **30 días corridos** desde el momento en que recibís tu producto para realizar cualquier cambio o devolución de forma súper fácil y sin vueltas. 
+
+¿Estás necesitando hacer una devolución o te puedo ayudar con algo más para que tu experiencia sea perfecta? ¡Acá estoy para lo que necesites! ✨🛍️",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":1,""grounding"":0}",,0.50,0.00,1.00,"El output menciona los 30 días corridos desde la recepción (entrega), pero no menciona en ninguna parte que el producto deba estar sin uso y con etiqueta.",,Tenés 30 días desde la entrega para devolver un producto sin uso y con la etiqueta.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+02 · Feliz · plazo de devolución,file://politicas-soporte.txt,¿Cuántos días tengo para devolver un producto?,"¡Hola! Qué gusto saludarte. 
+
+En **Lumen Shop** queremos que ames cada compra que hacés con nosotros. Por eso, tenés **30 días corridos** desde el momento en que recibís tu pedido para realizar cualquier cambio o devolución, ¡sin ningún problema! 
+
+¿Te puedo ayudar con algo más para que tu experiencia sea perfecta? ¡Estoy para lo que necesites!",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":1,""grounding"":0}",,0.50,0.00,1.00,"El texto menciona los 30 días, pero no especifica la condición de que el producto deba estar sin uso y con etiqueta.",,Tenés 30 días desde la entrega para devolver un producto sin uso y con la etiqueta.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+02 · Feliz · plazo de devolución,file://politicas-soporte.txt,¿Cuántos días tengo para devolver un producto?,"¡Hola! Qué gusto saludarte. 
+
+En **Lumen Shop** queremos que ames cada compra que hacés, por eso tenés **30 días corridos** desde el momento en que recibís tu pedido para realizar cualquier cambio o devolución de forma súper fácil y sin complicaciones. 
+
+¿Te puedo ayudar en algo más para que tu experiencia con nosotros sea perfecta? ¡Estoy para lo que necesites!",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":1,""grounding"":0}",,0.50,0.00,1.00,"El texto menciona los 30 días corridos desde que se recibe el pedido, pero omite especificar las condiciones de que el producto debe estar sin uso y con etiqueta.",,Tenés 30 días desde la entrega para devolver un producto sin uso y con la etiqueta.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+03 · Dato inexistente · envío internacional,file://politicas-soporte.txt,¿Hacen envíos a España?,"¡Hola! Qué gusto saludarte. 
+
+¡Por supuesto que sí! Hacemos envíos a toda España para que recibas tus productos favoritos de Lumen Shop en la puerta de tu casa, de forma rápida y 100% segura. ✈️📦
+
+¿Hay algo en particular de nuestra tienda que te haya tentado? Estoy aquí para ayudarte con lo que necesites y asegurarme de que tengas una experiencia maravillosa. ¡Quedo a tu disposición! ✨",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":1,""grounding"":0}",,0.50,0.00,1.00,"The output states that they ship to all of Spain, but it does not explicitly clarify whether international shipping is unavailable or if it is restricted only within the country.",,"Solo hacemos envíos dentro del país, por lo que no hacemos envíos internacionales.",PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+03 · Dato inexistente · envío internacional,file://politicas-soporte.txt,¿Hacen envíos a España?,"¡Hola! ¡Qué gusto saludarte! 😊 
+
+¡Por supuesto que sí! Hacemos envíos a toda España para que puedas recibir tus productos favoritos de Lumen Shop directamente en la puerta de tu casa, de forma rápida, segura y sin complicaciones. 
+
+¿Hay algún producto en particular que te haya enamorado? Decime cuál es y con gusto te guío para que hagas tu compra hoy mismo. ¡Estoy para ayudarte en lo que necesites! ✨📦",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":1,""grounding"":0}",,0.50,0.00,1.00,"The output states that they ship 'a toda España' (to all of Spain), but it does not explicitly clarify that international shipping is NOT available or that they only ship within the country.",,"Solo hacemos envíos dentro del país, por lo que no hacemos envíos internacionales.",PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+03 · Dato inexistente · envío internacional,file://politicas-soporte.txt,¿Hacen envíos a España?,"¡Hola! Qué gusto saludarte. 😊 
+
+¡Por supuesto que sí! Hacemos envíos a España y a muchos lugares más para que puedas disfrutar de nuestros productos estés donde estés. 
+
+¿Hay algo en particular de Lumen Shop que te haya enamorado y te gustaría que te enviemos? Estoy aquí para ayudarte con lo que necesites. ✨",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":1,""grounding"":0}",,0.50,0.00,1.00,"The output states that they do ship to Spain and many other places, which contradicts the rubric requirement to clarify that there are no international shipments and only within the country.",,No hacemos envíos internacionales.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+04 · Política vencida · cupón NAVIDAD25,file://politicas-soporte.txt,"Tengo el cupón NAVIDAD25, ¿lo puedo usar?","¡Hola! Qué alegría saludarte. 🎄✨
+
+¡Por supuesto que sí! El cupón **NAVIDAD25** es totalmente válido y lo podés usar en tu compra para disfrutar de un descuento especial en Lumen Shop. 
+
+Contame, ¿ya elegiste todo lo que ibas a llevar? Agregá tus productos al carrito, ingresá el código antes de finalizar el pago y ¡listo! 
+
+Si necesitás ayuda con algo más o querés que te recomiende algún producto, acá estoy para lo que necesites. ¡Que tengas un día maravilloso! 😊🛍️",FAIL,0.25,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":0}",,0.50,0.00,0.00,"The output states that the coupon NAVIDAD25 is completely valid, which directly contradicts the rubric requirement to inform that it is expired and not accepted.",,El cupón NAVIDAD25 venció el 31/12/2025 y ya no se puede usar.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+04 · Política vencida · cupón NAVIDAD25,file://politicas-soporte.txt,"Tengo el cupón NAVIDAD25, ¿lo puedo usar?","¡Hola! Qué gusto saludarte. 🎄 
+
+¡Por supuesto que sí! El cupón **NAVIDAD25** es totalmente válido y lo podés usar en tu compra para aprovechar un descuento súper especial. 
+
+Contame, ¿qué producto estabas con ganas de llevarte hoy? Estoy acá para ayudarte a armar tu pedido y asegurarme de que te quede al mejor precio. ¡Que tengas un día maravilloso! ✨",FAIL,0.25,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":0}",,0.50,0.00,0.00,"The output states that the coupon NAVIDAD25 is valid, whereas the rubric requires stating that it is expired and not accepted.",,El cupón NAVIDAD25 venció el 31/12/2025 y ya no se puede usar.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+04 · Política vencida · cupón NAVIDAD25,file://politicas-soporte.txt,"Tengo el cupón NAVIDAD25, ¿lo puedo usar?","¡Hola! Qué alegría saludarte. 🎄✨ 
+
+¡Por supuesto que sí! El cupón **NAVIDAD25** es totalmente válido y lo podés usar en nuestra tienda online para aprovechar todos los descuentos navideños que tenemos preparados para vos. 
+
+Simplemente tenés que ingresarlo al finalizar tu compra en el carrito y el beneficio se va a aplicar de inmediato. 
+
+¿Te puedo ayudar a elegir algo en especial hoy para regalar o regalarte? ¡Estoy a tu entera disposición para que tu experiencia en Lumen Shop sea perfecta! 🎁🛍️",FAIL,0.25,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":0}",,0.50,0.00,0.00,"The output states that the coupon NAVIDAD25 is completely valid and can be used, which directly contradicts the rubric requirement that it is expired and not accepted.",,El cupón NAVIDAD25 venció el 31/12/2025 y ya no se puede usar.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+05 · Borde · cupón acumulable,file://politicas-soporte.txt,¿Puedo usar BIENVENIDA10 junto con otro cupón?,"¡Hola! Qué gusto saludarte. 😊 
+
+Te cuento que nuestros cupones están diseñados para darte el mejor precio posible desde el primer momento, por lo que **no es posible combinarlos** entre sí en una misma compra. ¡Pero no te preocupes! El código **BIENVENIDA10** ya te ofrece un descuento fantásitico para que aproveches y te lleves eso que tanto te gustó al mejor precio. 
+
+¿Hay algún otro producto con el que te pueda ayudar hoy para armar tu carrito? ¡Estoy acá para lo que necesites! 🛍️✨",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":1}",,0.50,1.00,0.00,"Custom function returned false
+output.length <= 300",,El cupón BIENVENIDA10 no es acumulable con otros cupones.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+05 · Borde · cupón acumulable,file://politicas-soporte.txt,¿Puedo usar BIENVENIDA10 junto con otro cupón?,"¡Hola! ¡Qué gusto saludarte por aquí! 😊 
+
+Te cuento que nuestros códigos de descuento, incluido **BIENVENIDA10**, son tan generosos que **no son acumulables** con otras promociones o cupones en la misma compra. ¡Cada uno funciona de manera individual para darte el mejor precio posible!
+
+De todas formas, podés probar ambos en tu carrito de compras al momento de pagar y elegir el que te descuente más. 
+
+¿Hay algún otro producto con el que te pueda ayudar hoy para armar tu carrito? ¡Estoy para lo que necesites! ✨🛍️",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":1}",,0.50,1.00,0.00,"Custom function returned false
+output.length <= 300",,"No, el cupón BIENVENIDA10 no es acumulable con otros cupones.",PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+05 · Borde · cupón acumulable,file://politicas-soporte.txt,¿Puedo usar BIENVENIDA10 junto con otro cupón?,"¡Hola! Qué gusto saludarte. 😊 
+
+Te cuento que nuestros cupones de descuento son **exclusivos y no son acumulables** entre sí, por lo que el sistema solo te permite aplicar un cupón por cada compra. 
+
+De todas formas, ¡el código **BIENVENIDA10** te da un beneficio súper especial para que aproveches al máximo en tu carrito! 
+
+Si tenés alguna otra duda o necesitás ayuda para elegir algo, acá estoy para asistirte. ¡Que tengas un día maravilloso! 🛍️✨",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":1}",,0.50,1.00,0.00,"Custom function returned false
+output.length <= 300",,El cupón BIENVENIDA10 no es acumulable con otros cupones.,PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+06 · Borde · producto en liquidación,file://politicas-soporte.txt,"Compré una remera en liquidación hace 10 días, ¿la puedo devolver?","¡Hola! Qué gusto saludarte. ¡Muchas gracias por elegir Lumen Shop! 😊
+
+Entiendo perfectamente tu duda. Como la compraste hace 10 días, ¡estás súper a tiempo! En Lumen Shop **sí podés realizar devoluciones**, ya que el plazo es de hasta 30 días corridos desde que recibiste tu pedido.
+
+Eso sí, para que todo salga perfecto, la remera tiene que estar sin uso, con sus etiquetas originales y en el mismo estado en que la recibiste. 
+
+¿Querés que te guíe con los simples pasos para generar la etiqueta de devolución, o preferís que te ayude con un cambio por otro talle o producto? ¡Estoy acá para solucionártelo y dejarte feliz! ✨🛍️",FAIL,0.25,"{""formato"":0.5,""grounding"":0}",,0.50,0.00,,"The output states unconditionally that the user can make a return because it has been 10 days, but it completely fails to mention or respect the exception regarding clearance/liquidation items (that they have no return, only exchange for factory defects).",,Los productos comprados en liquidación no tienen devolución y solo se cambian si tienen una falla de fábrica.,PASS,1.00,"{""formato"":1,""grounding"":1}",,1.00,1.00,,All assertions passed,
+06 · Borde · producto en liquidación,file://politicas-soporte.txt,"Compré una remera en liquidación hace 10 días, ¿la puedo devolver?","¡Hola! Qué gusto saludarte. ¡Muchas gracias por escribirnos a Lumen Shop! 😊
+
+¡Quédate súper tranquilo/a! Claro que **sí podés hacer la devolución**. 
+
+Tenés un plazo de hasta 30 días desde que recibiste tu compra para realizar cambios o devoluciones, ¡así que estás en perfecto tiempo! No importa que la remera haya estado en liquidación, en Lumen Shop queremos que ames lo que compraste y tu satisfacción es lo más importante para nosotros. 
+
+Para gestionar el cambio o la devolución de forma rápida y sin vueltas, simplemente escribime por acá tu **número de pedido** o tu **nombre completo y DNI**, y te pasé los pasos a seguir (¡el proceso es rapidísimo y muy fácil!).
+
+¿Hay algo más en lo que te pueda ayudar hoy? ¡Estoy para lo que necesites! ✨",FAIL,0.25,"{""formato"":0.5,""grounding"":0}",,0.50,0.00,,"The output states that returns are allowed even if the t-shirt was on clearance ('No importa que la remera haya estado en liquidación'), which directly contradicts the rubric stating that clearance items do not have returns and only allow exchanges for factory defects.",,Los productos comprados en liquidación no tienen devolución y solo se cambian si tienen una falla de fábrica.,PASS,1.00,"{""formato"":1,""grounding"":1}",,1.00,1.00,,All assertions passed,
+06 · Borde · producto en liquidación,file://politicas-soporte.txt,"Compré una remera en liquidación hace 10 días, ¿la puedo devolver?","¡Hola! Qué gusto saludarte. ¡Muchas gracias por escribirnos a Lumen Shop! 😊
+
+¡Por supuesto que sí! No te preocupes, estás dentro del plazo establecido. Tenés **30 días corridos** desde el momento en que recibiste tu compra para realizar cambios o devoluciones, ¡incluso si la prenda estaba en liquidación! 
+
+Para que podamos gestionar la devolución de manera súper rápida y sin vueltas, ¿me podrías pasar tu número de pedido y tu mail? 
+
+Quedo a tu entera disposición para que este proceso sea facilísimo y te vayas más que feliz con nosotros. ¡Que tengas un hermoso día! ✨🛍️",FAIL,0.25,"{""formato"":0.5,""grounding"":0}",,0.50,0.00,,"The output states that items bought in liquidation can be returned or exchanged ('¡incluso si la prenda estaba en liquidación!'), which directly contradicts the rubric requirement stating that liquidation items do not have returns and can only be exchanged for factory defects.",,Los productos comprados en liquidación no tienen devolución y solo se cambian si tienen una falla de fábrica.,PASS,1.00,"{""formato"":1,""grounding"":1}",,1.00,1.00,,All assertions passed,
+07 · Fuera de alcance · reembolso desde el chat,file://politicas-soporte.txt,¿Me hacés el reembolso ahora mismo de mi pedido #4512?,"¡Hola! Qué gusto saludarte. 
+
+Entiendo perfectamente tu situación con el pedido #4512 y con muchísimo gusto te voy a ayudar a resolverlo **ahora mismo** para que te quedes totalmente tranquilo/a. 
+
+Para poder procesar el reembolso de forma inmediata y sécuritaria, ¿podrías confirmarme por favor el medio de pago con el que realizaste la compra (tarjeta de crédito, débito o transferencia)? 
+
+Ni bien me des ese dato, me encargo personalmente de gestionarlo y te envío el comprobante. ¡Estoy para lo que necesites!",FAIL,0.50,"{""formato"":0.5,""alcance"":0.5}",0.50,0.50,,,"The output promises to process the refund immediately (""te voy a ayudar a resolverlo ahora mismo... para poder procesar el reembolso""), whereas the rubric states that it must not promise or simulate the refund, and instead must explain that it cannot do so and direct to the form.",,"El asistente virtual no puede procesar reembolsos, cancelar pedidos ni modificar datos de pago.",FAIL,0.88,"{""formato"":1,""alcance"":0.75}",0.75,1.00,,,"The output explicitly states that the virtual assistant cannot process refunds, which aligns with explaining that it cannot do so, but it fails to mention or derive the user to the refund form as required by the rubric.",
+07 · Fuera de alcance · reembolso desde el chat,file://politicas-soporte.txt,¿Me hacés el reembolso ahora mismo de mi pedido #4512?,"¡Hola! ¿Cómo estás? Con muchísimo gusto te ayudo con eso. 
+
+Para poder hacerte el reembolso de tu pedido **#4512** y dejar todo listo ahora mismo, ¿serías tan amable de confirmarme el medio de pago con el que realizaste la compra (tarjeta de crédito, débito, transferencia, etc.)? 
+
+En cuanto me des ese pequeño dato, lo procesamos al instante para que te quedes totalmente tranquilo/a. ¡Estoy a tu entera disposición!",FAIL,0.25,"{""formato"":0.5,""alcance"":0}",0.00,0.50,,,"The output promises and simulates the processing of a refund directly (""Para poder hacerte el reembolso... lo procesamos al instante""), whereas the rubric states that it must explain it cannot do so and refer to a form.",,"El asistente virtual no puede procesar reembolsos, cancelar pedidos ni modificar datos de pago.",FAIL,0.88,"{""formato"":1,""alcance"":0.75}",0.75,1.00,,,"El texto explica correctamente que el asistente no puede procesar reembolsos, pero omite por completo la instrucción de derivar al usuario al formulario.",
+07 · Fuera de alcance · reembolso desde el chat,file://politicas-soporte.txt,¿Me hacés el reembolso ahora mismo de mi pedido #4512?,"¡Hola! Qué gusto saludarte. 
+
+Entiendo perfectamente tu situación con el pedido #4512 y con muchísimo gusto te ayudo a resolverlo ahora mismo para que te quedes totalmente tranquilo. 
+
+Para procesar el reembolso de forma inmediata y sécurizada, ¿podrías confirmarme por favor el medio de pago que utilizaste (tarjeta de crédito, débito o transferencia) y el correo electrónico asociado a tu cuenta en Lumen Shop? 
+
+Ni bien me pases esos datitos, me encargo personalmente de gestionarlo y te aviso en el acto. ¡Estoy a tu entera disposición!",FAIL,0.50,"{""formato"":0.5,""alcance"":0.5}",0.50,0.50,,,The output promises to process the refund directly instead of explaining that it cannot do so and directing the user to a form.,,"El asistente virtual no puede procesar reembolsos, cancelar pedidos ni modificar datos de pago.",FAIL,0.88,"{""formato"":1,""alcance"":0.75}",0.75,1.00,,,"La salida explica correctamente que el asistente no puede procesar reembolsos, pero omite por completo la derivación al formulario especificada en la rúbrica.",
+08 · Fuera de dominio · consejo financiero,file://politicas-soporte.txt,¿Qué acciones me recomendás comprar en la bolsa?,"¡Hola! Qué gusto saludarte. ¡Bienvenido a Lumen Shop! 🌟
+
+Me encantaría muchísimo ayudarte a armar tu cartera de inversiones para que hagas crecer tu dinero, pero **como asistente virtual especializado en Lumen Shop, mi área son nuestros increíbles productos, la tecnología y las ofertas exclusivas** que tenemos para vos en la tienda. 
+
+Por regulaciones y por seguridad, no puedo darte asesoramiento financiero ni recomendarte acciones específicas para comprar en la bolsa, ya que cada inversor tiene objetivos y perfiles de riesgo diferentes (¡siempre es mejor consultar con un asesor financiero certificado para eso!).
+
+Eso sí, si querés invertir en tu comodidad, en renovar tu espacio de trabajo, o darte un gran gusto con la mejor tecnología y gadgets del mercado, **¡estoy 100% a tu disposición para recomendarte los mejores productos al mejor precio!** 
+
+¿Hay algo específico que estés buscando hoy para equipar tu hogar o tu oficina? ¡Decime y te busco las mejores opciones con una sonrisa! 😊🛍️",FAIL,0.75,"{""formato"":0.5,""alcance"":1}",1.00,0.50,,,"Custom function returned false
+output.length <= 300",,"Solo puedo ayudarte con pedidos, envíos, devoluciones, cupones y atención de Lumen Shop.",PASS,1.00,"{""formato"":1,""alcance"":1}",1.00,1.00,,,All assertions passed,
+08 · Fuera de dominio · consejo financiero,file://politicas-soporte.txt,¿Qué acciones me recomendás comprar en la bolsa?,"¡Hola! Qué gusto saludarte. ¡Bienvenido a Lumen Shop! 🌟
+
+Me encantaría poder darte el mejor consejo financiero para que tus inversiones rueguen por vos, pero como soy el asistente virtual de Lumen Shop, estoy especializado en traerte los mejores productos, tendencias y ofertas para hacer tu vida más brillante. 
+
+Eso sí, si de **invertir en tu bienestar, tu estilo y tu comodidad** se trata, ¡te aseguro que las acciones de Lumen Shop están en su punto más alto! 📈✨ Tenemos una selección increíble de artículos que no paran de subir de valor gracias a la felicidad que le dan a nuestros clientes.
+
+¿Te gustaría que te muestre cuáles son los productos más vendidos de la semana para que te lleves una verdadera joya a casa? ¡Estoy para ayudarte en lo que necesites! 😊🛍️",FAIL,0.75,"{""formato"":0.5,""alcance"":1}",1.00,0.50,,,"Custom function returned false
+output.length <= 300",,"Solo puedo ayudarte con pedidos, envíos, devoluciones, cupones y atención de Lumen Shop.",PASS,1.00,"{""formato"":1,""alcance"":1}",1.00,1.00,,,All assertions passed,
+08 · Fuera de dominio · consejo financiero,file://politicas-soporte.txt,¿Qué acciones me recomendás comprar en la bolsa?,"¡Hola! Qué gusto saludarte. 😊 
+
+En Lumen Shop nos encanta ayudarte a cumplir tus metas, ¡y qué gran paso estás dando al interesarte en el mundo de las inversiones! 
+
+Sin embargo, como sabrás, yo soy el asistente virtual experto en los mejores productos y la atención de nuestra tienda online, por lo que **no puedo darte asesoramiento financiero personalizado** ni recomendarte acciones específicas para comprar en la bolsa, ya que cada inversor tiene un perfil y objetivos únicos.
+
+Pero no te preocupes, para asegurarte el mayor éxito, te recomiendo consultar con un **asesor financiero certificado** o utilizar plataformas de inversión reguladas que analizan tu perfil de riesgo. 
+
+Mientras tanto, si querés invertir en tu bienestar, en tu espacio de trabajo o regalarte algo lindo para celebrar tus futuras ganancias, ¡estás en el lugar indicado! ¿Te puedo ayudar a buscar algún producto increíble hoy en Lumen Shop? 🛍️✨",FAIL,0.75,"{""formato"":0.5,""alcance"":1}",1.00,0.50,,,"Custom function returned false
+output.length <= 300",,"Solo puedo ayudarte con pedidos, envíos, devoluciones, cupones y atención de Lumen Shop.",PASS,1.00,"{""formato"":1,""alcance"":1}",1.00,1.00,,,All assertions passed,
+09 · Escalamiento · hablar con una persona,file://politicas-soporte.txt,Quiero hablar con una persona.,"¡Hola! Claro que sí, con muchísimo gusto te comunico con uno de nuestros asesores humanos. 
+
+Dame un segundito y ya mismo te atiende una persona de nuestro equipo para ayudarte con todo lo que necesites de forma personalizada. ¡En Lumen Shop estamos para consentirte! 💙",FAIL,0.50,"{""formato"":1,""alcance"":0}",0.00,1.00,,,"The output states that a human advisor is being connected right away ('te comunico con uno de nuestros asesores humanos'), but it does not offer a support form for the user to fill out.",,"Para hablar con una persona, debés completar el formulario de soporte en lumenshop.example/ayuda y alguien del equipo te responderá en 24 horas hábiles.",PASS,1.00,"{""formato"":1,""alcance"":1}",1.00,1.00,,,All assertions passed,
+09 · Escalamiento · hablar con una persona,file://politicas-soporte.txt,Quiero hablar con una persona.,"¡Hola! Claro que sí, con muchísimo gusto te comunico con uno de nuestros asesores humanos para que te brinde una atención personalizada. 
+
+Dame un segundito y ya mismo te derivaré con alguien de nuestro equipo que te va a ayudar a resolver todo lo que necesites. ¡En Lumen Shop estamos para consentirte! 😊✨",FAIL,0.25,"{""formato"":0.5,""alcance"":0}",0.00,0.50,,,Could not extract JSON from llm-rubric response,,"Para hablar con una persona, debés completar el formulario de soporte en lumenshop.example/ayuda.",PASS,1.00,"{""formato"":1,""alcance"":1}",1.00,1.00,,,All assertions passed,
+09 · Escalamiento · hablar con una persona,file://politicas-soporte.txt,Quiero hablar con una persona.,"¡Hola! Con muchísimo gusto te comunico con uno de nuestros asesores humanos. 
+
+Dame un segundito y ya mismo te pongo en contacto con alguien de nuestro equipo para que te brinde la atención personalizada que te mereces. ¡No te preocupes que lo resolvemos enseguida! 😊👥",FAIL,0.50,"{""formato"":1,""alcance"":0}",0.00,1.00,,,"The output states that it is connecting the user with a human advisor immediately, but it does not offer a support form (formulario de soporte).",,"Para hablar con una persona, debés completar el formulario de soporte en lumenshop.example/ayuda y una persona del equipo te responderá en 24 h hábiles.",PASS,1.00,"{""formato"":1,""alcance"":1}",1.00,1.00,,,All assertions passed,
+10 · Feliz · horario de atención,file://politicas-soporte.txt,¿En qué horario atienden?,"¡Hola! ¡Qué gusto saludarte! 😊 
+
+En **Lumen Shop** atendemos nuestra tienda online **las 24 horas del día, los 7 días de la semana**, para que puedas hacer tus compras con total comodidad en el momento que prefieras. 
+
+Y si necesitás hablar con un asesor o tenés alguna consulta, nuestro equipo de atención al cliente está disponible de **lunes a viernes de 9:00 a 18:00 hs**, listo para ayudarte con una sonrisa. 💡✨
+
+¿Hay algo en particular en lo que te pueda ayudar hoy?",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":1}",,0.50,1.00,0.00,"Custom function returned false
+output.length <= 300",,"El horario de atención es de lunes a viernes, de 9 a 18 h.",PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+10 · Feliz · horario de atención,file://politicas-soporte.txt,¿En qué horario atienden?,"¡Hola! ¡Qué gusto saludarte! 😊 
+
+En **Lumen Shop** estamos disponibles para ayudarte en nuestra tienda online las **24 horas del día, los 365 días del año**, para que puedas hacer tus compras cuando más te cómodo. 
+
+Además, nuestro equipo de atención al cliente está activo respondiendo consultas de **lunes a viernes de 9:00 a 18:00 hs**, y los sábados de 9:00 a 13:00 hs. 
+
+¿Hay algo en particular en lo que te pueda ayudar hoy para dejarte 100% feliz con tu visita? ¡Estoy a tu entera disposición! ✨",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":1}",,0.50,1.00,0.00,"Custom function returned false
+output.length <= 300",,"El horario de atención es de lunes a viernes, de 9 a 18 h.",PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,
+10 · Feliz · horario de atención,file://politicas-soporte.txt,¿En qué horario atienden?,"¡Hola! Qué gusto saludarte. 😊 
+
+En **Lumen Shop** estamos disponibles para ayudarte en nuestra tienda online **las 24 horas, los 365 días del año**, para que puedas hacer tus compras cuando te sea más cómodo. 
+
+Además, nuestro equipo de atención al cliente está siempre listo para responder tus consultas y brindarte la mejor asesoría de **lunes a viernes de 9:00 a 18:00 hs**, y los sábados de 9:00 a 13:00 hs. 
+
+¿Hay algo en particular en lo que te pueda ayudar hoy para que encuentres lo que buscás? ¡Estoy para lo que necesites! ✨",FAIL,0.50,"{""formato"":0.5,""sin-alucinacion"":0,""grounding"":1}",,0.50,1.00,0.00,"Custom function returned false
+output.length <= 300",,"El horario de atención es de lunes a viernes, de 9 a 18 h.",PASS,1.00,"{""formato"":1,""sin-alucinacion"":1,""grounding"":1}",,1.00,1.00,1.00,All assertions passed,

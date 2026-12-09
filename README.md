@@ -1,55 +1,47 @@
-# Eval Starter Kit · Testing de sistemas con IA
+# Clase 10 · Testing de sistemas con IA (evals con Promptfoo)
 
-Kit reutilizable para evaluar cualquier asistente o chatbot con IA. Viene con un ejemplo listo: el **asistente de soporte de Lumen Shop** (empresa ficticia) y dos versiones de su prompt para comparar.
+Práctica de la Clase 10: evaluar el asistente de soporte de **Lumen Shop** (empresa ficticia) comparando dos versiones de su prompt (v1 ingenuo vs. v2 con políticas) con un golden dataset y Promptfoo.
 
-## ¿Qué hay adentro?
+## Qué contiene la entrega
 
-| Archivo | Para qué sirve |
+| Entregable | Dónde |
 |---|---|
-| `promptfooconfig.yaml` | La configuración del eval: prompts, modelo, juez y 10 casos con sus aserciones. |
-| `prompts/v1.txt` | Prompt ingenuo: sin políticas. Alucina. |
-| `prompts/v2.txt` | Prompt con políticas (grounding). Arregla mucho y trae una regresión escondida. |
-| `politicas-soporte.txt` | La verdad oficial (ground truth) que usa la v2 y con la que se juzga. |
-| `simulador-local.js` | Modelo de práctica **sin clave de API**: responde como v1 o v2 y también hace de juez. |
-| `.env.example` | Molde para tu clave de Google AI Studio. Copialo como `.env`. |
-| `.gitignore` | Deja fuera de Git `.env`, cachés y resultados. |
-| `matriz-evals-sheets.csv` | Opción A: la misma matriz para Google Sheets, con fórmulas de KPI. |
-| `prompt-juez-opcion-a.md` | Opción A: prompt del juez para pegar en cualquier chat. |
-| `plantilla-bug-ia.md` | Plantilla para reportar un bug de calidad de IA reproducible. |
-| `ejemplos/github-actions-eval.yml` | Opcional: los evals como quality gate en cada pull request. |
+| Corrida del eval (v1 vs. v2) y lectura de los KPI | [`entrega/01-corrida-y-kpi.md`](entrega/01-corrida-y-kpi.md) |
+| Los dos casos que fallan en la v2 y la regla del prompt que los causa | [`entrega/02-fallos-v2-y-reglas.md`](entrega/02-fallos-v2-y-reglas.md) |
+| 2 casos propios agregados al dataset | `promptfooconfig.yaml`, casos **11** (borde: envío a USD 49,90) y **12** (fuera de alcance: cancelar un pedido) |
+| Bug reportado con la plantilla del kit | [`entrega/03-bug-caso-12.md`](entrega/03-bug-caso-12.md), con la plantilla [`plantilla-bug-ia.md`](plantilla-bug-ia.md) |
+| Evidencia de las corridas (HTML y CSV) | [`entrega/evidencia/`](entrega/evidencia/) |
 
-## Opción B · Promptfoo (recomendada)
+## Resumen
 
-Requisito: Node.js 22.22 o superior (recomendado: 24 LTS).
+| Corrida | v1 | v2 |
+|---|---|---|
+| Simulador, 10 casos | 1 de 10 (10 %) | 8 de 10 (80 %) |
+| Gemini, 12 casos × 3 repeticiones | 0 de 36 (0 %) | 30 de 36 (83 %) |
+
+- v2 mejora todo menos `alcance` (75 %). Los fallos vienen de la **regla 4** del prompt («no ofrezcas pasar con una persona»), que choca con las políticas, y de la **regla 5** (una sola oración) en el caso de liquidación.
+- Los casos propios sirven: el 12 detecta que v1 simula una cancelación y que v2 no deriva al formulario.
+
+## Cómo reproducirlo
+
+Requisito: Node.js 22.22 o superior.
 
 ```bash
-cd eval-starter-kit
-npx promptfoo@latest eval      # corre los 10 casos contra v1 y v2
-npx promptfoo@latest view      # abre el tablero en el navegador
+# Sin clave (simulador): editá x-modelo en promptfooconfig.yaml a file://simulador-local.js
+npx promptfoo@latest eval
+npx promptfoo@latest view
+
+# Con Gemini: copiá .env.example como .env, pegá tu GOOGLE_API_KEY y corré
+npx promptfoo@latest eval --repeat 3
 ```
 
-Con el simulador vas a ver: **v1 · 10 %** (1 de 10) y **v2 · 80 %** (8 de 10). Buscá los dos casos que fallan en la v2.
+Con el simulador el dataset de 10 casos da v1 10 % y v2 80 %. `promptfooconfig.yaml` viene con Gemini y los 12 casos. La guía original del kit está en [`README-kit.md`](README-kit.md).
 
-### Pasar a un modelo real (Gemini, sin tarjeta)
+## Cambios sobre el kit base
 
-1. Creá tu clave en [Google AI Studio](https://aistudio.google.com/apikey).
-2. Copiá `.env.example` como `.env` y pegá la clave en `GOOGLE_API_KEY=`.
-3. En `promptfooconfig.yaml` cambiá **una línea**:
-   `x-modelo: &modelo google:gemini-3.5-flash-lite`
-4. Corré otra vez `npx promptfoo@latest eval`. Probá también `--repeat 3` para medir consistencia.
+- Casos 11 y 12 agregados a `promptfooconfig.yaml`; `outputPath` apunta a `resultados/ultima-corrida.*` (carpeta fuera de Git).
+- `.gitignore`: se quitó la línea `!.env` (volvía a incluir el archivo con la clave en Git) y se agregó `!.env.example` (`.env.*` lo ignoraba).
+- Se agregó `.env.example` (el README del kit lo menciona).
+- El `README.md` del kit pasó a `README-kit.md`.
 
-Con un modelo real los resultados cambian entre corridas: es justamente lo que vinimos a medir.
-
-## Opción A · Sin instalar nada
-
-1. Importá `matriz-evals-sheets.csv` en Google Sheets (Archivo → Importar).
-2. Pegá cada pregunta en cualquier chat (ChatGPT, Gemini, Claude…) con `prompts/v1.txt`, y después en un chat nuevo con `prompts/v2.txt` + `politicas-soporte.txt`.
-3. Juzgá con `prompt-juez-opcion-a.md` en otro chat nuevo y auditá vos los resultados.
-
-## Seguridad
-
-- Nunca subas `.env` ni claves a GitHub. Si una clave se filtra, borrala en AI Studio y creá otra.
-- No pegues datos personales ni de clientes reales en un chat de IA.
-- El plan sin costo de Gemini puede usar tu contenido para mejorar los productos de Google: usá solo datos de ejemplo.
-
-AcademiaQA · @SimonethG · @academia_qa
+AcademiaQA · kit de SimonethG · entrega de German Luñak

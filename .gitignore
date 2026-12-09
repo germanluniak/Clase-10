@@ -1,7 +1,7 @@
 # Claves y secretos: NUNCA a GitHub
 .env
 .env.*
-!.env
+!.env.example
 *.key
 clave-*
 
