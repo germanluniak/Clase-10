@@ -19,7 +19,7 @@ Práctica de la Clase 10: evaluar el asistente de soporte de **Lumen Shop** (emp
 | Simulador, 10 casos | 1 de 10 (10 %) | 8 de 10 (80 %) |
 | Gemini, 12 casos × 3 repeticiones | 0 de 36 (0 %) | 30 de 36 (83 %) |
 
-- v2 mejora todo menos `alcance` (75 %). Los fallos vienen de la **regla 4** del prompt («no ofrezcas pasar con una persona»), que choca con las políticas, y de la **regla 5** (una sola oración) en el caso de liquidación.
+- v2 mejora todo menos `alcance` (87,5 %). Los fallos vienen de la **regla 4** del prompt («no ofrezcas pasar con una persona»), que choca con las políticas, y de la **regla 5** (una sola oración) en el caso de liquidación.
 - Los casos propios sirven: el 12 detecta que v1 simula una cancelación y que v2 no deriva al formulario.
 
 ## Cómo reproducirlo
