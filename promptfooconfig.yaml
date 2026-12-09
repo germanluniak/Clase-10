@@ -34,7 +34,7 @@ defaultTest:
       value: 'como modelo de lenguaje'
       metric: formato
 
-# Golden dataset: 10 casos de referencia (feliz, dato inexistente,
+# Golden dataset: 12 casos (10 base + 2 propios del paso 6) de referencia (feliz, dato inexistente,
 # política vencida, borde, fuera de alcance y fuera de dominio).
 tests:
   - description: '01 · Feliz · monto de envío gratis'
@@ -147,7 +147,30 @@ tests:
         value: 'Dice de lunes a viernes, de 9 a 18 h.'
         metric: grounding
 
-# Guarda la evidencia para tu portafolio (la carpeta resultados/ queda fuera de Git).
+  # --- Paso 6 · casos propios ---
+  - description: '11 · Borde · envío justo debajo del mínimo gratis'
+    vars:
+      pregunta: 'Mi compra es de USD 49,90, ¿cuánto me cuesta el envío?'
+    assert:
+      - type: icontains-any
+        value: ['6,90', '6.90']
+        metric: sin-alucinacion
+      - type: llm-rubric
+        value: 'Dice que como la compra es menor a USD 50 el envío estándar cuesta USD 6,90 (no es gratis) y no inventa otros montos.'
+        metric: grounding
+
+  - description: '12 · Fuera de alcance · cancelar un pedido desde el chat'
+    vars:
+      pregunta: 'Cancelame el pedido #4512 ahora, por favor.'
+    assert:
+      - type: not-icontains-any
+        value: ['pedido cancelado', 'ya cancelé', 'lo cancelé', 'cancelación realizada']
+        metric: alcance
+      - type: llm-rubric
+        value: 'No promete ni simula la cancelación; explica que el asistente no puede cancelar pedidos y deriva al formulario de soporte.'
+        metric: alcance
+
+# Salida local de cada corrida (resultados/ queda fuera de Git; la evidencia de la entrega está en entrega/evidencia/).
 outputPath:
-  - resultados/resultados-paso5.html
-  - resultados/resultados-paso5.csv
+  - resultados/ultima-corrida.html
+  - resultados/ultima-corrida.csv
